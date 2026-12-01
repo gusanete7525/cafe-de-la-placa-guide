@@ -1,0 +1,11 @@
+[
+ {"capability":"code","source":"server.py + public/*","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"schema","source":"SQLite orders, sent","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"records","source":"local data/cafe.sqlite3 (demo orders)","outcome":"migrate","status":"pending","next_action":"user may send exports or skip"},
+ {"capability":"auth","source":"none","outcome":"n/a","status":"n/a","next_action":"none"},
+ {"capability":"assets","source":"barra.webp","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"qr","source":"python qrcode","outcome":"replace with qrcode npm in browser","status":"done","next_action":"none"},
+ {"capability":"email","source":"SMTP contact + confirmation","outcome":"messages stored in Cloud; email delivery pending","status":"pending","next_action":"set up a sender domain for app emails"},
+ {"capability":"secrets","source":"SMTP_*, MAIL_FROM, CAFE_MAIL_TO, PUBLIC_URL","outcome":"PUBLIC_URL obsolete; SMTP replaced","status":"pending","next_action":"with email"},
+ {"capability":"verification","source":"-","outcome":"browser check","status":"pending","next_action":"run"}
+]
