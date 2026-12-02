@@ -98,6 +98,10 @@ function Carta() {
   );
 }
 
+const MAX_QTY = 20;
+const stepBtn =
+  "flex size-11 items-center justify-center rounded-full border border-input bg-card text-2xl leading-none text-foreground transition-colors active:bg-secondary disabled:opacity-40 touch-manipulation";
+
 function Pedido() {
   const navigate = useNavigate();
   const create = useServerFn(createOrder);
@@ -112,6 +116,9 @@ function Pedido() {
     },
   });
   const total = PRODUCTS.reduce((sum, p) => sum + (quantities[p.id] ?? 0) * p.cents, 0);
+  const changeQty = (id: string, delta: number): void => {
+    setQuantities((q) => ({ ...q, [id]: Math.min(MAX_QTY, Math.max(0, (q[id] ?? 0) + delta)) }));
+  };
 
 
   return (
@@ -130,23 +137,38 @@ function Pedido() {
           className="min-w-0"
         >
           {PRODUCTS.map((p) => (
-            <div key={p.id} className="grid min-h-12 grid-cols-[minmax(0,1fr)_4rem] items-center gap-2 border-b border-border py-1">
-              <label htmlFor={`qty-${p.id}`}>
-                {p.name}
+            <div key={p.id} className="flex min-h-14 items-center justify-between gap-3 border-b border-border py-2">
+              <div className="min-w-0">
+                <span id={`qty-${p.id}-label`} className="block">{p.name}</span>
                 <small className="block text-muted-foreground">{euros(p.cents)}</small>
-              </label>
-              <input
-                id={`qty-${p.id}`}
-                type="number"
-                inputMode="numeric"
-                min={0}
-                max={20}
-                value={quantities[p.id] ?? 0}
-                onChange={(e) => {
-                  setQuantities((q) => ({ ...q, [p.id]: Number(e.target.value) }));
-                }}
-                className="min-h-11 w-full rounded-sm border border-input bg-card px-2"
-              />
+              </div>
+              <div role="group" aria-labelledby={`qty-${p.id}-label`} className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  aria-label={`Quitar un ${p.name}`}
+                  disabled={(quantities[p.id] ?? 0) === 0}
+                  onClick={() => {
+                    changeQty(p.id, -1);
+                  }}
+                  className={stepBtn}
+                >
+                  −
+                </button>
+                <output id={`qty-${p.id}`} aria-live="polite" className="w-8 text-center text-lg font-semibold tabular-nums">
+                  {quantities[p.id] ?? 0}
+                </output>
+                <button
+                  type="button"
+                  aria-label={`Añadir un ${p.name}`}
+                  disabled={(quantities[p.id] ?? 0) >= MAX_QTY}
+                  onClick={() => {
+                    changeQty(p.id, 1);
+                  }}
+                  className={stepBtn}
+                >
+                  +
+                </button>
+              </div>
             </div>
           ))}
           <p className="my-4 flex justify-between text-xl">Total <strong aria-live="polite">{euros(total)}</strong></p>
