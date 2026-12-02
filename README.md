@@ -65,6 +65,31 @@ bun run build      # Build de producción
 
 El archivo `.env` contiene la URL y la clave **publicable** de Lovable Cloud. Las dos son públicas por diseño. Las claves secretas se gestionan en Lovable y no están en el repositorio.
 
+## Qué está simulado
+
+- **El pago.** «Simular pago» no cobra nada ni se conecta a ninguna pasarela: solo guarda el pedido en la tabla `orders` y muestra el ticket.
+- **La cafetería.** La marca, la dirección, el teléfono, el horario y los precios son de ejemplo.
+- **La vista de barra.** `/barra/:id` no pide inicio de sesión: cualquiera con el enlace (o el QR) puede marcar el pedido como recogido. En un café real iría detrás de un acceso para el personal.
+- **Los avisos por correo.** El formulario de contacto guarda el mensaje en la base de datos, pero no envía ningún correo (ver *Pendiente*).
+
+Lo que sí es real: la validación de los formularios y los datos guardados en Lovable Cloud.
+
+## Reiniciar los datos de ejemplo
+
+La carta no está en la base de datos: sale de `src/lib/menu.ts`, así que se restaura con `git checkout src/lib/menu.ts`.
+
+Los pedidos y los mensajes de contacto de prueba sí se guardan en Lovable Cloud. Para borrarlos todos y dejar la demo limpia:
+
+1. En Lovable, abre el proyecto y ve a **Cloud → Database** (o al editor SQL).
+2. Ejecuta:
+
+   ```sql
+   delete from public.orders;
+   delete from public.contact_messages;
+   ```
+
+No hace falta reiniciar nada más: la web sigue funcionando y los nuevos pedidos se crean desde cero. Ten en cuenta que en desarrollo local la app usa la misma base de datos (la del `.env`), así que las pruebas en local también aparecen ahí.
+
 ## Sincronización con Lovable
 
 Este repositorio está conectado al proyecto de Lovable: lo que cambias en Lovable se sube aquí como commits, y lo que subes a `main` vuelve a Lovable. Para que un cambio llegue a la web pública, hay que pulsar **Publicar → Actualizar** en Lovable. No reescribas el historial de `main` (force push, rebase de commits ya subidos).
