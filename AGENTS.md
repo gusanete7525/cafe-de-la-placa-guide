@@ -52,3 +52,8 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Project rules
+- Contact form inserts into `contact_messages` from the browser under an anon INSERT-only RLS policy (no SELECT); validation lives in `src/lib/contact.ts` (zod). Why: user requirement.
+- Orders are read/written only through server functions in `src/lib/cafe.functions.ts` with the admin client; the random order id is the capability URL. Why: no accounts in the app.
+- Menu and pickup slots are static in `src/lib/menu.ts`. Why: mirrors the original project.

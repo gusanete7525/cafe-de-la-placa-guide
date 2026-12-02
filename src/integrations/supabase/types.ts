@@ -21,6 +21,9 @@ export type Database = {
           id: string
           message: string
           name: string
+          phone: string | null
+          privacy_accepted: boolean
+          reason: string
           token: string
         }
         ComputedFields: never
@@ -30,7 +33,10 @@ export type Database = {
           id?: string
           message: string
           name: string
-          token: string
+          phone?: string | null
+          privacy_accepted?: boolean
+          reason?: string
+          token?: string
         }
         Update: {
           created_at?: string
@@ -38,6 +44,9 @@ export type Database = {
           id?: string
           message?: string
           name?: string
+          phone?: string | null
+          privacy_accepted?: boolean
+          reason?: string
           token?: string
         }
         Relationships: []

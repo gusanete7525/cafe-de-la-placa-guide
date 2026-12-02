@@ -5,7 +5,7 @@
  {"capability":"auth","source":"none","outcome":"n/a","status":"n/a","next_action":"none"},
  {"capability":"assets","source":"barra.webp","outcome":"migrate","status":"done","next_action":"none"},
  {"capability":"qr","source":"python qrcode","outcome":"replace with qrcode npm in browser","status":"done","next_action":"none"},
- {"capability":"email","source":"SMTP contact + confirmation","outcome":"messages stored in Cloud; email delivery pending","status":"pending","next_action":"set up a sender domain for app emails"},
+ {"capability":"email","source":"SMTP contact + confirmation","outcome":"messages stored in Cloud via anon insert; owner email pending","status":"pending","next_action":"verified sender domain"},
  {"capability":"secrets","source":"SMTP_*, MAIL_FROM, CAFE_MAIL_TO, PUBLIC_URL","outcome":"PUBLIC_URL obsolete; SMTP replaced","status":"pending","next_action":"with email"},
  {"capability":"verification","source":"-","outcome":"browser check","status":"pending","next_action":"run"}
 ]

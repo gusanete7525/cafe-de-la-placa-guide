@@ -69,23 +69,3 @@ export const collectOrder = createServerFn({ method: "POST" })
     }
     return toOrder(row);
   });
-
-export const sendContact = createServerFn({ method: "POST" })
-  .validator(
-    z.object({
-      name: z.string().trim().min(1).max(100),
-      email: z.email().max(254),
-      message: z.string().trim().min(1).max(3000),
-      token: z.uuid(),
-    }),
-  )
-  .handler(async ({ data }): Promise<{ message: string }> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
-      .from("contact_messages")
-      .upsert(data, { onConflict: "token", ignoreDuplicates: true });
-    if (error !== null) {
-      throw new Error("No se ha podido enviar. Tu mensaje sigue aquí y puedes reintentarlo.");
-    }
-    return { message: "Consulta enviada. Te responderemos por correo." };
-  });
